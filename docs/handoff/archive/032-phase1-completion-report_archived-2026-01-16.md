@@ -1,4 +1,21 @@
-# Phase 1 Portfolio Read-Only — Completion Report
+# ARCHIVED DOCUMENT
+
+**Archived Date:** 2026-01-16
+**Reason:** Replaced by phase-specific completion reports
+**New Location:** `/docs/completion-reports/phase-1/`
+
+This document has been superseded by:
+- [Phase 1.0: Workspace Gating](../../completion-reports/phase-1/phase-1.0_workspace-gating.md)
+- [Phase 1.1: Core Portfolio](../../completion-reports/phase-1/phase-1.1_core-portfolio.md)
+- [Phase 1.2: Derived Pricing](../../completion-reports/phase-1/phase-1.2_derived-pricing.md)
+- [Phase 1.3: Advanced DeFi](../../completion-reports/phase-1/phase-1.3_advanced-defi.md)
+
+For context and architectural decisions, see:
+- [Phase 1 Context Log](../../context-logs/phase-1/phase-1_combined-context.md)
+
+---
+
+# Phase 1 Portfolio Read-Only — Completion Report (ARCHIVED)
 
 ## Executive Summary
 

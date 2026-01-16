@@ -525,6 +525,70 @@ Do NOT add Co-Authored-By lines to commits. Standard git author attribution is s
 
 **Don't assume.** It's better to ask than to rework.
 
+## Documentation Workflow
+
+### Phase Completion Documentation
+
+When completing a development phase or sub-phase, follow this workflow:
+
+**1. Complete Phase Work**
+- All code merged to main branch
+- `npm run lint`, `npm run typecheck`, `npm run build` all pass
+- Smoke testing complete
+
+**2. Write Completion Report**
+- Location: `/docs/completion-reports/phase-X/phase-X.Y_descriptor.md`
+- Extract commit history with timestamps (`git log --date=format:'%Y-%m-%d %H:%M:%S'`)
+- Calculate active development time (exclude overnight gaps, meals)
+- Document: objectives, commits, achievements, decisions, technical details, timeline
+- See template: `/docs/processes/phase-completion-workflow.md`
+
+**3. Write Context Log**
+- Location: `/docs/context-logs/phase-X/phase-X.Y_context.md`
+- Focus on: why decisions were made, alternatives considered, learnings
+- Document: architectural decisions, key learnings, scope changes, agent transitions
+- Less formal than completion report (conversational tone)
+
+**4. Update READMEs**
+- Update `/docs/completion-reports/README.md` with new phase summary
+- Update `/docs/context-logs/README.md` if needed
+
+**5. Commit Documentation**
+```bash
+git commit -m "docs: Complete Phase X.Y documentation
+
+- Add completion report (phase-X.Y_descriptor.md)
+- Add context log (phase-X.Y_context.md)
+- Update documentation READMEs
+
+Phase X.Y: [Brief description]
+Development time: ~X hours
+Commit range: <first-sha> → <last-sha>"
+```
+
+### Agent Handoff Checklist
+
+**Before Starting New Phase:**
+1. Read previous phase context log (`/docs/context-logs/`)
+2. Read previous phase completion report (`/docs/completion-reports/`)
+3. Confirm understanding of architectural patterns (three-layer, capability gating, etc.)
+4. Review protected files list
+5. Use TodoWrite to create task checklist for new phase
+6. Ask clarifying questions if needed
+
+**Why Start New Chats:**
+- Faster performance (shorter context)
+- Cleaner focus (no accumulated cruft)
+- Natural boundaries (phases are logical stopping points)
+
+**When to Start New Chat:**
+- Before major phases (Phase 2, Phase 3, etc.)
+- Before complex sub-phases (Phase 1.1, 1.2, 1.3, etc.)
+- After completing documentation for previous phase
+- When current chat reaches 100+ messages or 150K+ tokens
+
+See full checklist: `/docs/processes/agent-handoff-checklist.md`
+
 ## Additional Resources
 
 For deeper architectural understanding, see:
@@ -534,4 +598,4 @@ For deeper architectural understanding, see:
 
 ---
 
-Last updated: 2026-01-13
+Last updated: 2026-01-16
