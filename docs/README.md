@@ -1,75 +1,153 @@
-# Classic OS Internal Documentation
+# Classic OS App Documentation
 
-This directory contains internal, implementation-oriented documentation for Classic OS contributors.
+Product-specific documentation for the Classic OS application.
 
-**Purpose:** Preserve implementation truth, prevent drift, and provide clear guidance for building the complete economic operating system.
+---
 
-## What is Classic OS?
+## Start Here: Ecosystem Context
 
-Classic OS is a complete economic operating system combining:
-- **Mining OS** (custom-built, inspired by HiveOS) - Mining dashboard, payout detection, capital flow pathways
-- **DeFi Automation** (custom-built, inspired by DeFi Saver) - Portfolio observation + Deploy execution
-- **Brale Integration** (business partner) - Stablecoin onboarding and fiat access
-- **Multi-EVM Support** (distribution layer) - Cross-chain portfolio and liquidity access
+**Before reading these docs**, understand the bigger picture:
+
+👉 **Read:** [`/docs/ecosystem/phase-0/`](../../../docs/ecosystem/phase-0/)
+
+Classic OS is part of a **three-product ecosystem launch**:
+1. **EthereumClassic.com** - Primary funnel (awareness)
+2. **ClassicOS Landing Page** - Product marketing (consideration)
+3. **Classic OS App** - The product itself (conversion)
+
+**Architect:** Christopher Mercer
+- ETCswap V2/V3/Launchpad founder
+- Classic USD (USC) primary organizer
+- Ethereum Classic core developer
+- Fukuii client contributor
+
+**Strategic Advantage:** Vertical integration (protocols + interface by same architect)
+
+---
 
 ## Documentation Structure
 
-### Product Documentation
-- **[product/000-product-model.md](product/000-product-model.md)** - Product vision and core surfaces
-- **[product/010-module-definitions.md](product/010-module-definitions.md)** - Four canonical modules (Produce, Portfolio, Deploy, Markets)
-- **[product/020-user-journeys.md](product/020-user-journeys.md)** - Three primary user journeys
-- **[product/030-scope-boundaries.md](product/030-scope-boundaries.md)** - What we build vs integrate
-- **[product/040-non-goals.md](product/040-non-goals.md)** - Explicit non-goals
+### Monorepo Level (`/docs/`)
 
-### Architecture Documentation
-- **[architecture/patterns.md](architecture/patterns.md)** - Comprehensive patterns deep dive
-- **[architecture/000-appshell-overview.md](architecture/000-appshell-overview.md)** - App shell structure
-- **[architecture/020-capability-gating.md](architecture/020-capability-gating.md)** - Capability registry system
-- **[architecture/030-workspace-state.md](architecture/030-workspace-state.md)** - Workspace state management
-- **[architecture/decisions/](architecture/decisions/)** - Architecture Decision Records (ADRs)
+Cross-product documentation:
+- **Ecosystem:** [`/docs/ecosystem/phase-0/`](../../../docs/ecosystem/phase-0/) - Three-product launch strategy
+- **Context:** [`/docs/context/phase-0/`](../../../docs/context/phase-0/) - Strategic architectural decisions
+- **Processes:** [`/docs/processes/`](../../../docs/processes/) - Workflows (phase completion, agent handoff)
+- **Project:** [`/docs/project/`](../../../docs/project/) - Development timeline
 
-### Module-Specific Documentation
-- **[modules/produce/000-intent.md](modules/produce/000-intent.md)** - Mining OS (capital production)
-- **[modules/portfolio/000-intent.md](modules/portfolio/000-intent.md)** - DeFi Automation (observation layer)
-- **[modules/deploy/000-intent.md](modules/deploy/000-intent.md)** - DeFi Automation (execution layer)
-- **[modules/markets/000-intent.md](modules/markets/000-intent.md)** - DEX aggregation + Brale integration
+### Product Level (This Directory)
 
-### Project Management
-- **[handoff/000-project-status.md](handoff/000-project-status.md)** - Current implementation status
-- **[handoff/010-milestones.md](handoff/010-milestones.md)** - Implementation milestones by phase
-- **[handoff/020-roadmap-sequence.md](handoff/020-roadmap-sequence.md)** - Ordered delivery sequence
-- **[handoff/030-definition-of-done.md](handoff/030-definition-of-done.md)** - Quality standards
+Classic OS app-specific documentation:
+- **Completion Reports:** [`/completion-reports/`](completion-reports/) - Phase-by-phase implementation details
+- **Context Logs:** [`/context-logs/`](context-logs/) - App-specific architectural decisions
+- **Architecture:** [`/architecture/`](architecture/) - Technical patterns (three-layer, capability registry)
+- **Handoff:** [`/handoff/`](handoff/) - Archived legacy docs
 
-### Developer Guides
-- **[dev/000-repo-conventions.md](dev/000-repo-conventions.md)** - Repository conventions
-- **[dev/010-folder-structure.md](dev/010-folder-structure.md)** - Folder structure
-- **[dev/020-page-shell-pattern.md](dev/020-page-shell-pattern.md)** - Page shell pattern
-- **[dev/030-component-patterns.md](dev/030-component-patterns.md)** - Component patterns
+---
 
-## Quick Start for Contributors
+## Phase Timeline
 
-### For AI Coding Assistants
-- **Claude Code:** [/.claude/instructions.md](../.claude/instructions.md) (primary)
-- **GitHub Copilot:** [/.github/copilot-instructions.md](../.github/copilot-instructions.md) (fallback)
-- **Architecture Decisions:** [architecture/decisions/](architecture/decisions/)
+### Phase 0: Ecosystem Foundation (~6 hours, Jan 5-9)
 
-### For Human Developers
-1. Read [CONTRIBUTING.md](../CONTRIBUTING.md) for setup and workflow
-2. Review [product/000-product-model.md](product/000-product-model.md) for product vision
-3. Check [handoff/000-project-status.md](handoff/000-project-status.md) for current state
-4. Understand [architecture/patterns.md](architecture/patterns.md) for technical patterns
+**See:** [`/docs/ecosystem/phase-0/`](../../../docs/ecosystem/phase-0/)
 
-## Key Concepts
+Phase 0 was ecosystem orchestration across three products:
 
-**Capital Flows:** Production (mining) → Onboarding (Brale/multi-chain) → Deployment (strategies) → Retention (yield)
+- **Phase 0.1:** Monorepo Foundation (0.5h) - Workspace structure, standalone repos
+- **Phase 0.2:** App Shell (2.5h) - Next.js 16, terminal UI, app router
+- **Phase 0.3:** Web3 Runtime (3h) - Wagmi 3 + Viem 2, capability registry
 
-**Architecture:** Three-layer pattern (Adapter → Hook → UI), capability gating, read-only by default
+### Phase 1: Portfolio Module (~27 hours, Jan 9-15)
 
-**Module Structure:** Produce (create capital), Portfolio (observe capital), Deploy (allocate capital), Markets (access liquidity)
+**See:** [`/completion-reports/phase-1/`](completion-reports/phase-1/)
 
-**What We Build:** Mining OS, DeFi Automation, Multi-EVM interface
+Phase 1 focused on Classic OS app development:
 
-**What We Integrate:** Brale (business partner), DEX protocols (adapters)
+- **Phase 1.0:** Workspace Gating (6h) - Module registry, workspace state, L2 nav
+- **Phase 1.1:** Core Portfolio (12h) - Three-layer architecture, balances, LP positions
+- **Phase 1.2:** Derived Pricing (3h) - Breakthrough pool-ratio pricing algorithm
+- **Phase 1.3:** Advanced DeFi (6h) - Multi-fiat, V3 positions, arbitrage alerts
 
-**What We Don't Build:** Mining pools, stablecoin infrastructure, underlying DeFi protocols, HiveOS/DeFi Saver API integrations
+---
 
+## For Developers
+
+### Reading Order
+
+1. **Ecosystem context first:** [`/docs/ecosystem/phase-0/README.md`](../../../docs/ecosystem/phase-0/README.md)
+   - Understand the three-product strategy
+   - Learn architect's background and vertical integration advantage
+   - See how EthereumClassic.com funnels to Classic OS app
+
+2. **App architecture patterns:** [`/architecture/`](architecture/)
+   - Three-layer data pattern (Adapter → Hook → UI)
+   - Capability registry system
+   - Network abstraction patterns
+
+3. **Phase implementation details:** [`/completion-reports/`](completion-reports/)
+   - Start with Phase 1.0 for foundation
+   - Read chronologically to understand evolution
+   - See commit-by-commit technical decisions
+
+4. **Architectural context:** [`/context-logs/`](context-logs/)
+   - Understand "why" behind decisions
+   - Learn what alternatives were considered
+   - Avoid repeating past mistakes
+
+### Contributing
+
+See [`/docs/processes/`](../../../docs/processes/) for:
+- Phase completion workflow
+- Agent handoff checklist
+- Documentation standards
+
+---
+
+## For AI Agents
+
+### Starting Work on Classic OS App
+
+**1. Read ecosystem context first** (monorepo level):
+   - [`/docs/ecosystem/phase-0/README.md`](../../../docs/ecosystem/phase-0/README.md) - Three-product launch strategy
+   - [`/docs/context/phase-0/`](../../../docs/context/phase-0/) - Strategic decisions
+
+**2. Then read app-specific patterns** (product level):
+   - [`/architecture/`](architecture/) - Technical patterns
+   - [`/context-logs/phase-1/`](context-logs/phase-1/) - App-specific architectural decisions
+   - Recent completion reports in [`/completion-reports/`](completion-reports/)
+
+**3. Follow agent instructions:**
+   - [`.claude/instructions.md`](../.claude/instructions.md) - Primary instructions for Claude Code
+   - [`.github/copilot-instructions.md`](../.github/copilot-instructions.md) - GitHub Copilot instructions
+
+### Why Both Monorepo and Product Docs?
+
+**Monorepo docs** provide:
+- Strategic vision and positioning
+- Cross-product coordination
+- Ecosystem-wide context (ETCswap, USC, vertical integration)
+- Shared workflows
+
+**Product docs** provide:
+- Implementation patterns specific to Classic OS app
+- Technical decisions and trade-offs
+- Feature-by-feature development history
+- App-specific architectural patterns
+
+**Both are essential** for understanding how to contribute effectively.
+
+---
+
+## References
+
+### Monorepo Level (Cross-Product)
+- **Ecosystem:** [`/docs/ecosystem/phase-0/`](../../../docs/ecosystem/phase-0/)
+- **Context Logs:** [`/docs/context/`](../../../docs/context/)
+- **Processes:** [`/docs/processes/`](../../../docs/processes/)
+- **Project History:** [`/docs/project/`](../../../docs/project/)
+
+### Product Level (Classic OS App)
+- **Completion Reports:** [`/completion-reports/`](completion-reports/)
+- **Context Logs:** [`/context-logs/`](context-logs/)
+- **Architecture:** [`/architecture/`](architecture/)
+- **Agent Instructions:** [`../.claude/instructions.md`](../.claude/instructions.md)
