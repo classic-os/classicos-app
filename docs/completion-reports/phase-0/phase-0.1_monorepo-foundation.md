@@ -1,14 +1,29 @@
 # Phase 0.1: Monorepo Foundation
 
-**Date:** January 5, 2026
-**Commit Range:** `70e4c1a` → `096ac89`
-**Development Time:** ~0.3 hours (20 minutes)
+**Date:** January 5-8, 2026
+**Commit Range:** `70e4c1a` → `d8c9a9e` (etc-suite workspace)
+**Development Time:** ~0.5 hours (30 minutes)
+**Architect:** Christopher Mercer
+
+---
+
+## Ecosystem Context
+
+**See:** [Phase 0 README](README.md) for complete ecosystem overview.
+
+This phase documents the foundational workspace setup for a **three-product coordinated launch**:
+1. **EthereumClassic.com** - Primary funnel (brings users to ETC ecosystem)
+2. **ClassicOS Landing Site** - Product marketing (converts to Classic OS users)
+3. **Classic OS App** - DeFi interface (actual product, this repo)
+
+**Architect Background:**
+Christopher Mercer is the founder of ETCswap V2/V3/Launchpad, primary organizer of Classic USD (USC), Ethereum Classic core developer, and contributor to the Fukuii ETC client. This unique position enables **vertical integration**—building both the DeFi protocols (ETCswap, USC) and the interface layer (Classic OS) that connects users to them.
 
 ---
 
 ## Overview
 
-Established the `etc-suite` monorepo workspace structure and foundational architectural principles for the Classic OS product line. This phase laid the groundwork for a multi-product ecosystem with shared tooling, documentation, and brand assets.
+Established the `etc-suite` monorepo workspace structure and foundational architectural principles for the Classic OS ecosystem. This phase laid the groundwork for a multi-product launch strategy with shared tooling, documentation, and brand assets across three coordinated products.
 
 ## Objectives
 
@@ -59,6 +74,22 @@ Established the `etc-suite` monorepo workspace structure and foundational archit
 - `/docs/architecture/decisions/001-etcswap-integration.md` - ETCswap decision rationale
 - `/docs/project/roles.md` - Team roles and responsibilities
 
+### `dc4f4ba` - Ignore standalone product repos
+**Timestamp:** 2026-01-05 09:31:03
+**Message:** "chore: ignore standalone product repos"
+
+**Changes:**
+- Updated `.gitignore` to exclude standalone product repositories
+- Added ignores for:
+  - `products/ethereumclassic-com/` - EthereumClassic.com website (separate git repo)
+  - `products/classicos/` - ClassicOS marketing site (separate git repo)
+- Established pattern: product repos are standalone (nested git repositories)
+
+**Rationale:**
+- Multiple product teams may work independently
+- Each product has its own git history and deployment
+- Monorepo is organizational structure, not version control coupling
+
 ### `f8527de` - Brand reference materials
 **Timestamp:** 2026-01-05 12:03:55
 **Message:** "chore: clean control-plane repo and add brand reference materials"
@@ -68,12 +99,34 @@ Established the `etc-suite` monorepo workspace structure and foundational archit
 - Established "Classic OS" naming convention
 - Defined visual identity inspired by terminal/command-line aesthetics
 - Set up design system foundation (monospace fonts, terminal colors)
+- Cleaned up control-plane repository structure
 
 **Key Assets:**
 - Brand guidelines document
 - Color palette definitions
 - Typography specifications
 - Voice and tone guidelines
+
+### `283fb63` - Update monorepo gitignore
+**Timestamp:** 2026-01-07 11:38:22
+**Message:** "Chore: update monorepo gitignore"
+
+**Changes:**
+- Refined gitignore rules for nested product repos
+- Added pattern: `products/*/.git/` (hide nested .git directories from parent repo)
+- Ensures clean workspace structure
+
+### `d8c9a9e` - Ignore ClassicOS site repo
+**Timestamp:** 2026-01-08 09:50:16
+**Message:** "Ignore standalone ClassicOS site repo"
+
+**Changes:**
+- Added `products/classicos-site/` to gitignore
+- Clarified that marketing site is separate from app
+- Product naming:
+  - `classicos-app` - Main DeFi application (this repo)
+  - `classicos-site` - Marketing/landing page (separate repo)
+  - `ethereumclassic-com` - EthereumClassic.com website (separate repo)
 
 ---
 
@@ -155,23 +208,50 @@ etc-suite/
 
 ## Timeline
 
-| Commit | Time | Duration | Activity |
-|--------|------|----------|----------|
-| `70e4c1a` | 08:06 | - | Initialize workspace |
-| `096ac89` | 08:25 | 19 min | Document principles and decisions |
-| `f8527de` | 12:04 | - | Add brand materials (gap: likely lunch/break) |
+| Commit | Date | Time | Duration | Activity |
+|--------|------|------|----------|----------|
+| `70e4c1a` | Jan 5 | 08:06 | - | Initialize workspace |
+| `096ac89` | Jan 5 | 08:25 | 19 min | Document principles and decisions |
+| `dc4f4ba` | Jan 5 | 09:31 | - | Ignore standalone repos (gap: likely other work) |
+| `f8527de` | Jan 5 | 12:04 | - | Add brand materials (gap: lunch break) |
+| `283fb63` | Jan 7 | 11:38 | - | Update gitignore (gap: 2-day weekend) |
+| `d8c9a9e` | Jan 8 | 09:50 | - | Ignore classicos-site repo |
 
-**Total active development:** ~20 minutes (0.3 hours)
+**Total active development:** ~30 minutes (0.5 hours)
+
+**Note:** Gaps between commits include weekend (Jan 6-7) and meal breaks. Only ~19 minutes of continuous work documented in git history.
 
 ---
 
 ## Outcomes
 
 1. **Workspace Ready:** Monorepo infrastructure ready for product development
-2. **Vision Clear:** ETC-first DeFi OS with multi-chain expansion path
-3. **Technology Decided:** ETCswap V2/V3 integration as DEX foundation
-4. **Brand Established:** Terminal-inspired visual identity and naming conventions
-5. **Documentation Started:** Architecture decision log initiated
+2. **Multi-Product Strategy:** Established pattern for standalone product repos within monorepo
+3. **Vision Clear:** ETC-first DeFi OS with multi-chain expansion path
+4. **Technology Decided:** ETCswap V2/V3 integration as DEX foundation
+5. **Brand Established:** Terminal-inspired visual identity and naming conventions
+6. **Documentation Started:** Architecture decision log initiated
+
+### Multi-Product Ecosystem
+
+The `etc-suite` monorepo was designed to host multiple products:
+
+**Active Products:**
+- **classicos-app** - Main DeFi application (this repo, Phase 0.2+)
+- **ethereumclassic-com** - EthereumClassic.com website (separate git repo)
+- **classicos-site** - ClassicOS marketing/landing page (separate git repo)
+
+**Future Products:**
+- Shared UI component libraries (`packages/ui`)
+- Shared Web3 utilities (`packages/web3-utils`)
+- Shared brand assets (`packages/brand`)
+
+**Pattern:**
+Each product is a standalone git repository nested within the monorepo structure. This allows:
+- Independent versioning and deployment
+- Team autonomy
+- Shared workspace tooling (Turborepo)
+- Organizational cohesion without coupling
 
 ---
 
