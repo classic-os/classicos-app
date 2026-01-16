@@ -589,11 +589,84 @@ Commit range: <first-sha> → <last-sha>"
 
 See full checklist: `/docs/processes/agent-handoff-checklist.md`
 
+## Ecosystem Awareness
+
+### Vertical Integration Context
+
+Classic OS is part of a vertically integrated ecosystem built by the same architect (Christopher Mercer):
+
+- **EthereumClassic.com** - Consumer gateway (awareness, evolving to Bitcoin.com model)
+- **ClassicOS Landing** (classicos.org) - Product marketing (consideration)
+- **Classic OS App** (THIS PROJECT) - Complete economic OS (conversion)
+- **ETCswap V2/V3** - DEX protocols (integrated into Classic OS)
+- **ClassicUSD (USC)** - ETC-native stablecoin (Brale partnership)
+- **Fukuii** - ETC client (backbone for Mining OS)
+
+**Benefit:** Deep integration, unified vision, no compromises.
+
+### Cross-Product References
+
+When working on this app, be aware of:
+
+**EthereumClassic.com** (ethereumclassic.com)
+- Top-of-funnel awareness site
+- Routes users to ClassicOS landing and app
+- v0.2+ roadmap: Multi-section platform (Wallet hub, Apps directory, News, Learn, Markets)
+- Featured destination for "Use ETC" CTA
+
+**ClassicOS Landing** (classicos.org)
+- Product marketing site for this app
+- Uses polished messaging from `/docs/product/`
+- Explains four modules, economic flywheel, value props
+- Routes visitors to this app
+
+**ETCswap** (etcswap.com)
+- DEX V2/V3/Launchpad
+- Integrated via adapters in `src/lib/etcswap/`
+- Featured in Portfolio and Markets modules
+- Same architect ensures deep integration
+
+**ClassicUSD** (USC)
+- ETC-native stablecoin via Brale
+- Integrated into Markets module (future)
+- Fiat on-ramp pathway (ACH → USDC → ClassicUSD)
+
+### Funnel Position
+
+```
+EthereumClassic.com
+    ↓ (awareness)
+ClassicOS.org
+    ↓ (consideration)
+app.classicos.org (THIS APP)
+    ↓ (conversion)
+docs.classicos.org
+    ↓ (onboarding)
+```
+
+**Your role:** This is the conversion layer. Users arrive knowing about ETC and Classic OS. Now make it easy to use.
+
+### Ecosystem Documentation
+
+**Read ecosystem context for broader strategy:**
+
+1. [`/docs/ecosystem/phase-0/README.md`](../../docs/ecosystem/phase-0/README.md) - Three-product launch
+2. [`/docs/ecosystem/positioning-ethereumclassic-com.md`](../../docs/ecosystem/positioning-ethereumclassic-com.md) - Strategic positioning
+
+**Related product docs:**
+- **ClassicOS landing:** [`/products/classicos-site/docs/`](../classicos-site/docs/)
+- **EthereumClassic.com:** [`/products/ethereumclassic-com/docs/`](../ethereumclassic-com/docs/)
+
+**Why:** Understand how this app fits into the broader ecosystem strategy.
+
+---
+
 ## Additional Resources
 
 For deeper architectural understanding, see:
 - `docs/architecture/patterns.md` - Detailed pattern explanations
 - `docs/architecture/decisions/` - Architecture Decision Records (ADRs)
+- `docs/product/` - Polished product vision and messaging
 - `CONTRIBUTING.md` - Human contributor guide
 
 ---
